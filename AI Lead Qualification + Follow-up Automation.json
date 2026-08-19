@@ -1,0 +1,1107 @@
+{
+  "name": "AI Lead Qualification + Follow-up Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "AI Lead Qualification + Follow-up Automation",
+        "formDescription": "Tell us about your project and we'll determine how we can best help.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Company",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Job Title"
+            },
+            {
+              "fieldLabel": "Phone"
+            },
+            {
+              "fieldLabel": "Website"
+            },
+            {
+              "fieldLabel": "Project Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "AI Automation"
+                  },
+                  {
+                    "option": " Workflow Automation"
+                  },
+                  {
+                    "option": " AI Agent "
+                  },
+                  {
+                    "option": "Web Development"
+                  },
+                  {
+                    "option": " Data Analytics "
+                  },
+                  {
+                    "option": "API Integration"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Project Description",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Budget",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Under $500 "
+                  },
+                  {
+                    "option": "$500–$1,000 "
+                  },
+                  {
+                    "option": "$1,000–$2,500"
+                  },
+                  {
+                    "option": " $2,500–$5,000 "
+                  },
+                  {
+                    "option": "$5,000+ "
+                  },
+                  {
+                    "option": "Not Sure"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Timeline",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Immediately "
+                  },
+                  {
+                    "option": "Within 1 Month "
+                  },
+                  {
+                    "option": "1–3 Months "
+                  },
+                  {
+                    "option": "3–6 Months "
+                  },
+                  {
+                    "option": "6+ Months "
+                  },
+                  {
+                    "option": "Just Exploring"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Decision Maker",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes, I make the final decision "
+                  },
+                  {
+                    "option": "Partially, I need approval "
+                  },
+                  {
+                    "option": "No, I'm gathering information"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Main Challenge",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Preferred Contact Method",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Email "
+                  },
+                  {
+                    "option": "Phone "
+                  },
+                  {
+                    "option": "Telegram "
+                  },
+                  {
+                    "option": "Video Call"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        -80
+      ],
+      "id": "4fae9116-7c3f-4961-97e0-7df4ddfdb081",
+      "name": "1. Lead Form Trigger",
+      "webhookId": "ff6e41f5-1280-4a72-bf12-75aff6636b3f"
+    },
+    {
+      "parameters": {
+        "content": "### Captures lead information through an n8n form.",
+        "height": 368,
+        "width": 224
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        -288
+      ],
+      "id": "2d313a12-673f-4e9c-bb10-aba553a0eb9b",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "17cf91f3-05ff-48dc-8873-937743b3f308",
+              "name": "full_name",
+              "value": "={{ $json[\"Full Name\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "8da1cb05-a02e-48f4-a928-f8928e51e631",
+              "name": "Email",
+              "value": "={{ $json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "ebc85f53-920f-4eca-b29e-84e8a3b4441b",
+              "name": "Company",
+              "value": "={{ $json.Company }}",
+              "type": "string"
+            },
+            {
+              "id": "a20b0039-33c9-413f-8c6c-e6ed3b82f8e1",
+              "name": "Job Title",
+              "value": "={{ $json['Job Title'] }}",
+              "type": "string"
+            },
+            {
+              "id": "8ec4beea-c4c7-4c3a-8ebd-b3594065c7e1",
+              "name": "Phone",
+              "value": "={{ $json.Phone }}",
+              "type": "string"
+            },
+            {
+              "id": "d2cd8476-431c-48a9-950f-0999fb33439f",
+              "name": "Website",
+              "value": "={{ $json.Website }}",
+              "type": "string"
+            },
+            {
+              "id": "79fd17af-6489-4c3b-9630-c6b94824303e",
+              "name": "Project Type",
+              "value": "={{ $json['Project Type'] }}",
+              "type": "string"
+            },
+            {
+              "id": "03957615-f67b-4aac-8747-acdc5432ba0b",
+              "name": "Project Description",
+              "value": "={{ $json['Project Description'] }}",
+              "type": "string"
+            },
+            {
+              "id": "7c5e64bb-b90c-45f2-83bb-4d7c670896a4",
+              "name": "Budget",
+              "value": "={{ $json.Budget }}",
+              "type": "string"
+            },
+            {
+              "id": "3f752721-e2c5-479e-a57e-a21660477333",
+              "name": "Timeline",
+              "value": "={{ $json.Timeline }}",
+              "type": "string"
+            },
+            {
+              "id": "6b4023f6-4c3d-4da8-93a6-48f02476d025",
+              "name": "Decision Maker",
+              "value": "={{ $json['Decision Maker'] }}",
+              "type": "string"
+            },
+            {
+              "id": "da45bb09-e569-4957-9b7d-c29af34a1de3",
+              "name": "Main Challenge",
+              "value": "={{ $json['Main Challenge'] }}",
+              "type": "string"
+            },
+            {
+              "id": "390e5542-707c-4a52-ac3a-e594d57c421f",
+              "name": "Preferred Contact Method",
+              "value": "={{ $json['Preferred Contact Method'] }}",
+              "type": "string"
+            },
+            {
+              "id": "3047049c-43ae-4eed-ab8b-2b814f445b05",
+              "name": "submittedAt",
+              "value": "={{ $json.submittedAt }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        -80
+      ],
+      "id": "eb080370-bd8e-4fd9-a2b2-a4150ef78948",
+      "name": "2. Normalize Lead Data"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        688,
+        144
+      ],
+      "id": "0a3e4923-8f4c-44a5-a240-8a7222687ffa",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ArlGq2btEFPJpUd0",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"lead_score\": 0,\n  \"lead_temperature\": \"Cold\",\n  \"qualification_status\": \"Unqualified\",\n  \"priority\": \"Low\",\n  \"business_fit\": \"\",\n  \"project_fit\": \"\",\n  \"budget_assessment\": \"\",\n  \"timeline_assessment\": \"\",\n  \"decision_authority\": \"\",\n  \"pain_point_severity\": \"\",\n  \"conversion_probability\": 0,\n  \"reasoning\": \"\",\n  \"recommended_action\": \"\",\n  \"follow_up_strategy\": \"\",\n  \"full_name\": \"\",\n  \"follow_up_type\": \"\",\n  \"Final_temperature\": \"\" \n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        816,
+        144
+      ],
+      "id": "79e7cf4b-0ebd-45ed-a4ac-3f50d20b1c88",
+      "name": "AI Output Parser"
+    },
+    {
+      "parameters": {
+        "jsCode": "const timestamp = Date.now();\n\nconst name = ($json.full_name || \"LEAD\")\n  .toUpperCase()\n  .replace(/[^A-Z0-9]/g, \"\")\n  .substring(0, 8);\n\nreturn [{\n  json: {\n    ...$json,\n    lead_id: `LEAD-${name}-${timestamp}`\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        -80
+      ],
+      "id": "e455335d-5a7c-4ff2-9b3e-2d8082f0494f",
+      "name": "3. Generate Lead ID"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Evaluate this lead:\n\nLead ID:\n{{ $json.lead_id }}\n\nName:\n{{ $json.full_name }}\n\nEmail:\n{{ $json.Email }}\n\nCompany:\n{{ $json.Company }}\n\nJob Title:\n{{ $json['Job Title'] }}\n\nWebsite:\n{{ $json.Website }}\n\nProject Type:\n{{ $json['Project Type'] }}\n\nProject Description:\n{{ $json['Project Description'] }}\n\nMain Challenge:\n{{ $json['Main Challenge'] }}\n\nBudget:\n{{ $json.Budget }}\n\nTimeline:\n{{ $json.Timeline }}\n\nDecision Maker:\n{{ $json['Decision Maker'] }}\n\nPreferred Contact Method:\n{{ $json['Preferred Contact Method'] }}\n",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are an expert B2B sales qualification AI.\n\nYour job is to evaluate incoming leads for an automation, AI, software, or technology service business.\n\nAnalyze the lead objectively.\n\nYou must evaluate:\n\n1. Business fit\n2. Project relevance\n3. Budget potential\n4. Timeline urgency\n5. Decision-making authority\n6. Problem severity\n7. Likelihood of purchasing\n8. Whether the lead requires immediate human attention\n\nAssign:\n\n- lead_score: integer from 0 to 100\n- lead_temperature: Hot, Warm, or Cold\n- qualification_status: Qualified, Potentially Qualified, or Unqualified\n- priority: Critical, High, Medium, or Low\n\nScoring guidance:\n\n90-100:\nExtremely strong opportunity. Clear business need, realistic budget, urgent timeline, and strong buying authority.\n\n75-89:\nStrong opportunity with good commercial potential.\n\n50-74:\nPotential opportunity but requires additional qualification.\n\n25-49:\nWeak opportunity or significant uncertainty.\n\n0-24:\nVery unlikely to convert.\n\nDo not discriminate based on personal characteristics.\n\nFocus only on business-related information.\n\nReturn ONLY valid JSON."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        672,
+        -80
+      ],
+      "id": "24714565-c2c7-4321-892f-5e89244c5ff0",
+      "name": "4. AI Lead Qualification"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $json;\n\nlet aiText =\n  input.text ??\n  input.output ??\n  input.response ??\n  input.content ??\n  \"\";\n\nif (typeof aiText !== \"string\") {\n  aiText = JSON.stringify(aiText);\n}\n\naiText = aiText\n  .replace(/^```json\\s*/i, \"\")\n  .replace(/^```\\s*/i, \"\")\n  .replace(/\\s*```$/i, \"\")\n  .trim();\n\nlet qualification;\n\ntry {\n  qualification = JSON.parse(aiText);\n} catch (error) {\n  throw new Error(\n    `Unable to parse AI qualification JSON: ${error.message}`\n  );\n}\n\nreturn [{\n  json: {\n    ...input,\n    full_name: input.full_name ?? qualification.full_name ?? \"\",\n    ...qualification\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1024,
+        -80
+      ],
+      "id": "e1b5edbc-d55b-463f-ab24-7267bccbdd67",
+      "name": "5. Parse AI Qualification"
+    },
+    {
+      "parameters": {
+        "chatId": "5518864435",
+        "text": "={{\n`🔥 HOT LEAD\n\nLead ID: ${$json[\"Lead ID\"] || \"N/A\"}\n\nName: ${$json[\"Full Name\"] || \"N/A\"}\n\nCompany: ${$json[\"Company\"] || \"N/A\"}\n\nEmail: ${$json[\"Email\"] || \"N/A\"}\n\nProject: ${$json[\"Project Type\"] || \"N/A\"}\n\nScore: ${$json[\"Lead Score\"] || \"N/A\"}/100\n\nPriority: ${$json[\"Priority\"] || \"N/A\"}\n\nStatus: ${$json[\"Qualification Status\\n\"] || \"N/A\"}\n\nBudget: ${$json[\"Budget\"] || \"N/A\"}\n\nTimeline: ${$json[\"Timeline\"] || \"N/A\"}\n\nDecision Maker: ${$json[\"Decision Maker\"] || \"N/A\"}\n\nAI Reasoning:\n${$json[\"AI Reasoning\"] || \"N/A\"}\n\nRecommended Action:\n${$json[\"Recommended Action\"] || \"N/A\"}\n\nThis message was sent automatically with n8n`\n}}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2368,
+        -96
+      ],
+      "id": "785e457b-b48e-4100-be82-ce520d9ef701",
+      "name": "Notify Team",
+      "webhookId": "7c92af6b-484a-445e-a6ae-bf3eff9734a3",
+      "credentials": {
+        "telegramApi": {
+          "id": "X1seE7bqguReBgbq",
+          "name": "AI Lead Qualification + Follow-up Automation"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const score = Number($json.lead_score || 0);\n\nconst budget = $json.budget;\nconst timeline = $json.timeline;\nconst decisionMaker = $json.decision_maker;\n\nlet final_temperature;\n\nif (\n  score >= 75 &&\n  timeline === \"Immediately\" &&\n  decisionMaker === \"Yes, I make the final decision\"\n) {\n  final_temperature = \"Hot\";\n} else if (score >= 50) {\n  final_temperature = \"Warm\";\n} else {\n  final_temperature = \"Cold\";\n}\n\nreturn [{\n  json: {\n    ...$json,\n    final_temperature\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        -80
+      ],
+      "id": "30eb63d9-92c0-4fa3-b887-3c3f63681ffa",
+      "name": "6. Business Rules Validation"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4777d3af-bc36-4a93-b211-2be1cee149dd",
+              "name": "follow_up_type",
+              "value": "={{\n  $json.Final_temperature === \"Hot\"\n    ? \"Immediate Human Follow-up\"\n    : $json.Final_temperature === \"Warm\"\n    ? \"Personalized Follow-up\"\n    : \"Nurture Follow-up\"\n}}",
+              "type": "string"
+            },
+            {
+              "id": "c289ccc3-30e2-4ad8-a98f-bf435bd4c4dc",
+              "name": "follow_up_subject",
+              "value": "={{\n  $json.Final_temperature === \"Hot\"\n    ? `Priority Project Inquiry — ${$json.company}`\n    : $json.Final_temperature === \"Warm\"\n    ? `Following up on your ${$json.project_type} project`\n    : `Thanks for reaching out, ${$json.full_name}`\n}}",
+              "type": "string"
+            },
+            {
+              "id": "76f04919-3062-41df-9063-99192e210d51",
+              "name": "follow_up_message",
+              "value": "={{\n  $json.Final_temperature === \"Hot\"\n    ? `Hi ${$json.full_name || \"there\"},\n\nThank you for reaching out about your ${\n  $json.project_type ||\n  $('1. Lead Form Trigger').item.json['Project Type'] ||\n  \"project\"\n}.\n\nWe've reviewed the information you provided and believe there may be a strong fit for what you're looking to accomplish.\n\nBecause of the nature and timeline of your project, we'd recommend discussing your requirements with our team directly.\n\nWe'll be in touch shortly.\n\nBest,\nAutomation Team`\n\n    : $json.Final_temperature === \"Warm\"\n    ? `Hi ${$json.full_name || \"there\"},\n\nThank you for sharing the details about your ${\n  $json.project_type ||\n  $('1. Lead Form Trigger').item.json['Project Type'] ||\n  \"project\"\n}.\n\nWe'd love to learn more about your goals and requirements, especially regarding:\n\n${\n  $json.main_challenge ||\n  $('1. Lead Form Trigger').item.json['Main Challenge'] ||\n  \"your main requirements\"\n}\n\nIf you're available, simply reply to this email with any additional details about your project, preferred timeline, or requirements.\n\nBest,\nAutomation Team`\n\n    : `Hi ${$json.full_name || \"there\"},\n\nThank you for reaching out to us.\n\nWe've received your inquiry and appreciate you taking the time to share your project details.\n\nWe'll review your requirements and follow up with you soon.\n\nBest,\nAutomation Team`\n}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1472,
+        -80
+      ],
+      "id": "662f6b56-da40-4703-9a1a-32b0845346ae",
+      "name": "7. Prepare  Follow-up"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('1. Lead Form Trigger').item.json.Email }}",
+        "subject": "={{ $json.follow_up_subject }}",
+        "emailType": "text",
+        "message": "={{ $json.follow_up_message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1696,
+        -80
+      ],
+      "id": "e554be97-f8b7-44a4-b499-8dcefe1145ae",
+      "name": "8. Send Follow-up Email",
+      "webhookId": "c8df6297-7e07-48c1-b004-72024d143849",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "jLxWaRUIVsLiAsVq",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1NPMJ9rhb9gQ4p3B_Ho6igTNrHTDAeU1V0a7iQSyDujY",
+          "mode": "list",
+          "cachedResultName": "Log Lead to Google Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NPMJ9rhb9gQ4p3B_Ho6igTNrHTDAeU1V0a7iQSyDujY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NPMJ9rhb9gQ4p3B_Ho6igTNrHTDAeU1V0a7iQSyDujY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead ID": "={{ $('3. Generate Lead ID').item.json.lead_id }}",
+            "Submitted At": "={{ $('3. Generate Lead ID').item.json.submittedAt }}",
+            "Full Name": "={{ $('3. Generate Lead ID').item.json.full_name }}",
+            "Email": "={{ $('3. Generate Lead ID').item.json.Email }}",
+            "Company": "={{ $('3. Generate Lead ID').item.json.Company }}",
+            "Job Title": "={{ $('3. Generate Lead ID').item.json['Job Title'] }}",
+            "Phone": "={{ $('3. Generate Lead ID').item.json.Phone }}",
+            "Website": "={{ $('3. Generate Lead ID').item.json.Website }}",
+            "Project Type": "={{ $('3. Generate Lead ID').item.json['Project Type'] }}",
+            "Project Description": "={{ $('3. Generate Lead ID').item.json['Project Description'] }}",
+            "Main Challenge": "={{ $('3. Generate Lead ID').item.json['Main Challenge'] }}",
+            "Budget": "={{ $('3. Generate Lead ID').item.json.Budget }}",
+            "Timeline": "={{ $('3. Generate Lead ID').item.json.Timeline }}",
+            "Decision Maker": "={{ $('3. Generate Lead ID').item.json['Decision Maker'] }}",
+            "Preferred Contact": "={{ $('3. Generate Lead ID').item.json['Preferred Contact Method'] }}",
+            "Lead Score": "={{ $('4. AI Lead Qualification').item.json.output.lead_score }}",
+            "AI Temperature": "={{ $('4. AI Lead Qualification').item.json.output.lead_temperature }}",
+            "Qualification Status\n": "={{ $('4. AI Lead Qualification').item.json.output.qualification_status }}",
+            "Priority": "={{ $('4. AI Lead Qualification').item.json.output.priority }}",
+            "Recommended Action": "={{ $('4. AI Lead Qualification').item.json.output.recommended_action }}",
+            "AI Reasoning": "={{ $('4. AI Lead Qualification').item.json.output.reasoning }}",
+            "Conversion Probability\n": "={{ $('4. AI Lead Qualification').item.json.output.conversion_probability }}",
+            "Follow-up Strategy\n": "={{ $('4. AI Lead Qualification').item.json.output.follow_up_strategy }}",
+            "Final Temperature": "={{ $('5. Parse AI Qualification').item.json.output.Final_temperature }}",
+            "Follow-up Type\n": "={{ $('5. Parse AI Qualification').item.json.follow_up_type }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Project Type",
+              "displayName": "Project Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Project Description",
+              "displayName": "Project Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Main Challenge",
+              "displayName": "Main Challenge",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Decision Maker",
+              "displayName": "Decision Maker",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Preferred Contact",
+              "displayName": "Preferred Contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AI Temperature",
+              "displayName": "AI Temperature",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Final Temperature",
+              "displayName": "Final Temperature",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Qualification Status\n",
+              "displayName": "Qualification Status\n",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Conversion Probability\n",
+              "displayName": "Conversion Probability\n",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AI Reasoning",
+              "displayName": "AI Reasoning",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recommended Action",
+              "displayName": "Recommended Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Follow-up Strategy\n",
+              "displayName": "Follow-up Strategy\n",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Follow-up Type\n",
+              "displayName": "Follow-up Type\n",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1920,
+        -80
+      ],
+      "id": "b7bdaec0-0ce8-4e19-af77-31cabfed1011",
+      "name": "9. Log Lead to Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OKkqDH11KnvqdjLy",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "188da53d-2858-4537-aff7-f8d63832a8eb",
+              "leftValue": "={{ $json['Final Temperature'] }}",
+              "rightValue": "Hot",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2144,
+        -80
+      ],
+      "id": "4316ead4-b110-4f51-9a00-f83d901c0b09",
+      "name": "10. Is Hot Lead?"
+    },
+    {
+      "parameters": {
+        "content": "### Cleans and standardizes the form data for the rest of the workflow.\n",
+        "height": 368,
+        "width": 224,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        -288
+      ],
+      "id": "87c4fb45-7fc8-48b6-b8cd-9b5a5db298b3",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "### Generates a unique identifier for tracking each lead.\n",
+        "height": 368,
+        "width": 224,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        384,
+        -288
+      ],
+      "id": "390bffb0-a93b-4e6b-b45f-26ebfa4de4a2",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "### AI evaluates the lead's business potential and recommends a qualification score and temperature.\n",
+        "height": 560,
+        "width": 288,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        640,
+        -272
+      ],
+      "id": "c26802bc-e98b-45a6-9c70-90ba07cf1923",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "### Converts the AI response into structured fields that n8n can process.\n",
+        "height": 368,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        960,
+        -288
+      ],
+      "id": "8af8b32a-6912-4261-a175-57b4e8eea945",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "### Applies deterministic business rules to validate the AI's lead classification.\n",
+        "height": 368,
+        "width": 192,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        -288
+      ],
+      "id": "412e3d8e-1bd0-41d2-9568-cf4efe74b67d",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "### Dynamically creates the appropriate follow-up message based on the lead's final temperature.\n",
+        "height": 368,
+        "width": 208,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1424,
+        -288
+      ],
+      "id": "44ad1049-6b83-4716-a2d0-9484c99e3f93",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "### Sends a personalized follow-up email based on the lead's qualification.\n",
+        "height": 368,
+        "width": 208,
+        "color": "#301212"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1648,
+        -288
+      ],
+      "id": "63b87d9b-d10d-418a-a318-a0b6e96f4a99",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "### Stores the complete lead and qualification data for tracking and CRM purposes.\n",
+        "height": 368,
+        "width": 208,
+        "color": "#A23F94"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1872,
+        -288
+      ],
+      "id": "81cba828-d1c1-41a1-b1aa-c67e7e8c65ae",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "### Checks whether the lead requires immediate human attention.\n",
+        "height": 368,
+        "width": 208,
+        "color": "#050000"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2096,
+        -288
+      ],
+      "id": "acae1efe-f738-4c3e-baab-1872e8f092c5",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "content": "### Immediately alerts the team when a lead is classified as Hot.\n",
+        "height": 368,
+        "width": 208,
+        "color": "#B3B540"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2320,
+        -288
+      ],
+      "id": "dc7a902a-d45c-4cd4-b72e-fc1b8a342cee",
+      "name": "Sticky Note10"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "1. Lead Form Trigger": {
+      "main": [
+        [
+          {
+            "node": "2. Normalize Lead Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Normalize Lead Data": {
+      "main": [
+        [
+          {
+            "node": "3. Generate Lead ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "4. AI Lead Qualification",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "4. AI Lead Qualification",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Generate Lead ID": {
+      "main": [
+        [
+          {
+            "node": "4. AI Lead Qualification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. AI Lead Qualification": {
+      "main": [
+        [
+          {
+            "node": "5. Parse AI Qualification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5. Parse AI Qualification": {
+      "main": [
+        [
+          {
+            "node": "6. Business Rules Validation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Team": {
+      "main": [
+        []
+      ]
+    },
+    "6. Business Rules Validation": {
+      "main": [
+        [
+          {
+            "node": "7. Prepare  Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7. Prepare  Follow-up": {
+      "main": [
+        [
+          {
+            "node": "8. Send Follow-up Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8. Send Follow-up Email": {
+      "main": [
+        [
+          {
+            "node": "9. Log Lead to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9. Log Lead to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "10. Is Hot Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10. Is Hot Lead?": {
+      "main": [
+        [
+          {
+            "node": "Notify Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f974d1f6-9e59-4936-b860-2d6bb6063883",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "558d88703fb65b2d0e44613bc35916258b0f0bf983c5d4730c00c424b77ca36a"
+  },
+  "nodeGroups": [],
+  "id": "KopOzaSkOH5vONYh",
+  "tags": []
+}
