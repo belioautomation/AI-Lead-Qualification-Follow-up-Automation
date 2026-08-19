@@ -1,170 +1,70 @@
 
 # AI Lead Qualification & Follow-up Automation
 
-### AI-powered lead scoring, qualification, personalized follow-up, and real-time sales notification built with n8n.
-
-<p align="center">
-  <strong>Capture → Analyze → Score → Validate → Personalize → Notify → Log</strong>
-</p>
+An end-to-end **n8n automation workflow** that captures leads, evaluates them with AI, validates the qualification using business rules, sends personalized follow-up emails, logs lead information, and immediately notifies the team when a hot lead is detected.
 
 ---
 
-## Overview
-
-**AI Lead Qualification & Follow-up Automation** is an end-to-end lead management workflow designed to automate the repetitive work involved in evaluating and responding to inbound prospects.
-
-Instead of requiring a sales team to manually review every submission, the system uses AI and deterministic business rules to analyze each lead, assign a qualification score, determine lead temperature, generate an appropriate follow-up response, and immediately alert the team when a high-value prospect is detected.
-
-The workflow combines **AI reasoning with rule-based validation**, ensuring that automation is not dependent solely on an LLM's judgment.
-
-### The result
-
-A lead can move from:
-
-> **Form Submission → AI Qualification → Business Validation → Personalized Email → CRM-style Logging → Real-Time Sales Alert**
-
-without requiring manual processing at every stage.
-
----
-
-## Why This Project Matters
-
-Lead response speed directly affects the opportunity to convert qualified prospects.
-
-Traditional workflows often look like:
+## Workflow
 
 ```text
-New Lead
-   ↓
-Someone checks the form
-   ↓
-Someone evaluates the lead
-   ↓
-Someone decides priority
-   ↓
-Someone writes an email
-   ↓
-Someone notifies sales
-   ↓
-Someone records the lead
+Lead Form
+    │
+    ▼
+Normalize Lead Data
+    │
+    ▼
+Generate Lead ID
+    │
+    ▼
+AI Lead Qualification
+    │
+    ▼
+Parse AI Qualification
+    │
+    ▼
+Business Rules Validation
+    │
+    ├───────────────┐
+    ▼               ▼
+Prepare          Is Hot Lead?
+Follow-up            │
+    │                ▼
+    ▼             Telegram
+Send Email        Notification
+    │
+    ▼
+Google Sheets
 ````
 
-This introduces delays and creates opportunities for high-value leads to be overlooked.
+---
 
-This project transforms that process into:
+# Features
 
-```text
-                    ┌─────────────────┐
-                    │   Lead Intake   │
-                    └────────┬────────┘
-                             ↓
-                    ┌─────────────────┐
-                    │ Data Normalize  │
-                    └────────┬────────┘
-                             ↓
-                    ┌─────────────────┐
-                    │  AI Analysis    │
-                    └────────┬────────┘
-                             ↓
-                    ┌─────────────────┐
-                    │ Score + Classify│
-                    └────────┬────────┘
-                             ↓
-                    ┌─────────────────┐
-                    │ Business Rules  │
-                    └────────┬────────┘
-                             ↓
-              ┌──────────────┴──────────────┐
-              ↓                             ↓
-       Follow-up Email                Hot Lead?
-              ↓                             ↓
-       Google Sheets                  Telegram Alert
-```
+* Lead form intake
+* Automatic lead ID generation
+* AI-powered lead qualification
+* Lead scoring from 0–100
+* Lead temperature classification
+* Qualification status
+* Priority classification
+* Business rules validation
+* Personalized follow-up emails
+* Hot lead detection
+* Telegram team notifications
+* Google Sheets lead logging
+* Dynamic field mapping
+* Fallback handling for missing values
 
 ---
 
-# Key Capabilities
+# Workflow Nodes
 
-| Capability                | Description                                            |
-| ------------------------- | ------------------------------------------------------ |
-| 🤖 AI Qualification       | Analyzes lead quality and business fit                 |
-| 📊 Lead Scoring           | Assigns a score from 0–100                             |
-| 🌡️ Lead Temperature      | Classifies leads as Hot, Warm, or Cold                 |
-| ✅ Rule Validation         | Applies deterministic business rules after AI analysis |
-| ✉️ Personalized Follow-up | Generates context-aware email responses                |
-| 🔥 Hot Lead Detection     | Identifies high-priority prospects automatically       |
-| 📲 Real-Time Alerts       | Sends hot-lead notifications through Telegram          |
-| 📑 Lead Logging           | Stores structured lead data in Google Sheets           |
-| 🆔 Lead Identification    | Generates unique Lead IDs                              |
-| 🛡️ Fallback Handling     | Prevents missing values from producing `undefined`     |
+## 1. Lead Form Trigger
 
----
+Receives the lead information.
 
-# Workflow Architecture
-
-```text
-┌───────────────────────┐
-│  01 Lead Form Trigger │
-└───────────┬───────────┘
-            │
-            ▼
-┌───────────────────────┐
-│ 02 Normalize Lead Data│
-└───────────┬───────────┘
-            │
-            ▼
-┌───────────────────────┐
-│ 03 Generate Lead ID   │
-└───────────┬───────────┘
-            │
-            ▼
-┌───────────────────────┐
-│ 04 AI Lead             │
-│    Qualification       │
-└───────────┬───────────┘
-            │
-            ▼
-┌───────────────────────┐
-│ 05 Parse AI            │
-│    Qualification       │
-└───────────┬───────────┘
-            │
-            ▼
-┌───────────────────────┐
-│ 06 Business Rules      │
-│    Validation          │
-└───────────┬───────────┘
-            │
-            ▼
-┌───────────────────────┐
-│ 07 Prepare Follow-up  │
-└───────────┬───────────┘
-            │
-            ├──────────────────────┐
-            ▼                      ▼
-┌───────────────────────┐   ┌───────────────────────┐
-│ 08 Send Follow-up     │   │ 10 Is Hot Lead?       │
-│    Email              │   └───────────┬───────────┘
-└───────────┬───────────┘               │
-            │                           ▼
-            │                  ┌────────────────────┐
-            │                  │ Notify Team        │
-            │                  │ Telegram           │
-            │                  └────────────────────┘
-            ▼
-┌───────────────────────┐
-│ 09 Log Lead           │
-│    Google Sheets      │
-└───────────────────────┘
-```
-
----
-
-# Lead Qualification Pipeline
-
-## 01 — Lead Intake
-
-The workflow accepts structured lead information such as:
+Required fields:
 
 ```text
 Full Name
@@ -179,22 +79,38 @@ Main Challenge
 Budget
 Timeline
 Decision Maker
-Preferred Contact Method
+Preferred Contact
 ```
 
 ---
 
-## 02 — Data Normalization
+## 2. Normalize Lead Data
 
-Incoming form data is normalized before entering the AI pipeline.
+Converts the incoming form fields into a consistent structure for the rest of the workflow.
 
-This creates a consistent internal data structure and reduces downstream field-mapping problems.
+Example normalized fields:
+
+```text
+full_name
+email
+company
+job_title
+phone
+website
+project_type
+project_description
+main_challenge
+budget
+timeline
+decision_maker
+preferred_contact
+```
 
 ---
 
-## 03 — Unique Lead Identification
+## 3. Generate Lead ID
 
-Every submission receives a unique Lead ID.
+Creates a unique identifier for each lead.
 
 Example:
 
@@ -202,122 +118,111 @@ Example:
 LEAD-JOHNMART-1787074382493
 ```
 
-This identifier can be used across:
-
-* Email communication
-* Google Sheets
-* Internal notifications
-* Future CRM integrations
+The Lead ID is used to identify the lead throughout the workflow.
 
 ---
 
-# AI Qualification Engine
+## 4. AI Lead Qualification
 
-The AI evaluates the lead across multiple dimensions:
+The AI analyzes the submitted lead information.
 
-### Business Fit
+The qualification considers:
 
-Does the prospect's business need align with the service being offered?
+```text
+Business Fit
+Project Fit
+Budget
+Timeline
+Decision Authority
+Pain Point Severity
+Conversion Probability
+```
 
-### Project Fit
-
-Does the requested project match the capabilities of the automation team?
-
-### Budget
-
-Is the stated budget realistic for the requested scope?
-
-### Timeline
-
-How urgent is the project?
-
-### Decision Authority
-
-Is the person submitting the form involved in the final purchasing decision?
-
-### Pain-Point Severity
-
-How significant is the problem the prospect is attempting to solve?
-
-### Conversion Probability
-
-How likely is the lead to progress toward a sales conversation?
-
----
-
-# Lead Scoring
-
-The system converts the qualification analysis into a structured score.
+The AI produces structured qualification information.
 
 Example:
 
 ```text
-Lead Score:            85 / 100
-Lead Temperature:      Hot
-Qualification Status:  Qualified
-Priority:              High
+Lead Score: 85
+Lead Temperature: Hot
+Qualification Status: Qualified
+Priority: High
 Conversion Probability: 0.85
 ```
 
-### Lead Temperature
+---
 
-```text
-🔥 HOT
-High-value / high-intent prospect
-→ Immediate human follow-up
+## 5. Parse AI Qualification
 
-🟡 WARM
-Potentially valuable prospect
-→ Personalized follow-up
+Converts the AI response into structured data that can be used by the following n8n nodes.
 
-🔵 COLD
-Low immediate buying intent
-→ Nurture / acknowledgment
+Example:
+
+```json
+{
+  "lead_score": 85,
+  "lead_temperature": "Hot",
+  "qualification_status": "Qualified",
+  "priority": "High",
+  "conversion_probability": 0.85
+}
 ```
 
 ---
 
-# AI + Business Rules
+## 6. Business Rules Validation
 
-One of the important engineering decisions in this workflow is **not relying entirely on AI output**.
+Applies business rules to the AI qualification.
 
-The pipeline follows:
-
-```text
-AI Analysis
-     ↓
-Structured Parsing
-     ↓
-Business Rule Validation
-     ↓
-Final Qualification
-```
-
-This provides a deterministic validation layer around probabilistic AI output.
-
-For example:
+The workflow produces the final qualification values:
 
 ```text
-AI Temperature
-      ↓
-Business Rules
-      ↓
+Lead Score
+Lead Temperature
+Qualification Status
+Priority
+Recommended Action
+AI Reasoning
+Conversion Probability
+Follow-up Strategy
 Final Temperature
-      ↓
-Hot Lead Detection
+Follow-up Type
 ```
 
-This makes the workflow more suitable for real business automation than simply sending an LLM response directly into an action.
+Example:
+
+```text
+Lead Score: 85
+Final Temperature: Hot
+Qualification Status: Qualified
+Priority: High
+```
 
 ---
 
-# Dynamic Follow-up Engine
+# Lead Temperature
 
-The follow-up message changes according to lead temperature.
+The workflow uses three lead temperatures.
 
-### 🔥 Hot
+| Temperature | Follow-up                 |
+| ----------- | ------------------------- |
+| Hot         | Immediate human follow-up |
+| Warm        | Personalized follow-up    |
+| Cold        | Nurture follow-up         |
 
-**Objective:** Move the prospect toward direct human interaction.
+---
+
+# Follow-up Automation
+
+## Hot Lead
+
+When:
+
+```text
+Final Temperature = Hot
+```
+
+the workflow prepares an immediate human follow-up.
 
 Example:
 
@@ -338,36 +243,38 @@ Automation Team
 
 ---
 
-### 🟡 Warm
+## Warm Lead
 
-**Objective:** Continue qualification and gather additional project information.
+Warm leads receive a personalized follow-up based on the submitted project information.
 
-The message dynamically references the prospect's:
+The message can reference:
 
-* Project type
-* Main challenge
-* Timeline
-* Requirements
-
----
-
-### 🔵 Cold
-
-**Objective:** Maintain the relationship without aggressive sales messaging.
-
-The system acknowledges the inquiry and informs the prospect that the requirements will be reviewed.
+```text
+Project Type
+Main Challenge
+Timeline
+Project Requirements
+```
 
 ---
 
-# Real-Time Hot Lead Detection
+## Cold Lead
 
-When:
+Cold leads receive a basic acknowledgment confirming that their inquiry has been received.
+
+---
+
+# Hot Lead Notification
+
+The workflow checks the final lead temperature.
+
+If:
 
 ```text
 Final Temperature = Hot
 ```
 
-the workflow routes the lead to the internal notification system.
+the lead is sent to the team through Telegram.
 
 Example:
 
@@ -384,147 +291,607 @@ Project: AI Automation
 
 Score: 85/100
 Priority: High
+
 Status: Qualified
 
 Budget: $2,500–$5,000
 Timeline: Immediately
 
-Decision Maker:
-Yes, I make the final decision
+Decision Maker: Yes, I make the final decision
 
 AI Reasoning:
-Strong business and project fit with an urgent
-requirement and direct decision-maker involvement.
+This is a strong lead with an excellent business and project fit.
 
 Recommended Action:
 Immediate human contact for a discovery call.
 ```
 
-The sales team can therefore react without waiting for someone to manually inspect the lead database.
+---
+
+# Google Sheets Logging
+
+The workflow stores lead information in Google Sheets.
+
+Example columns:
+
+```text
+Lead ID
+Submitted At
+Full Name
+Email
+Company
+Job Title
+Phone
+Website
+Project Type
+Project Description
+Main Challenge
+Budget
+Timeline
+Decision Maker
+Preferred Contact
+Lead Score
+AI Temperature
+Qualification Status
+Priority
+Recommended Action
+AI Reasoning
+Conversion Probability
+Follow-up Strategy
+Final Temperature
+Follow-up Type
+```
 
 ---
 
-# Data Persistence
+# Technology
 
-Every lead can be logged into Google Sheets with structured information.
+| Component           | Technology                   |
+| ------------------- | ---------------------------- |
+| Workflow Automation | n8n                          |
+| AI Qualification    | AI / LLM                     |
+| Lead Form           | Form Trigger                 |
+| Email               | Gmail                        |
+| Notifications       | Telegram                     |
+| Lead Storage        | Google Sheets                |
+| Workflow Logic      | n8n Expressions / JavaScript |
+| Data Format         | JSON                         |
+
+---
+
+# Setup Guide
+
+## Requirements
+
+Before setting up the workflow, install or have access to:
+
+* n8n
+* An AI provider/API
+* Gmail
+* Google Sheets
+* Telegram
+
+---
+
+# 1. Install n8n
+
+You can use either a hosted n8n instance or a self-hosted installation.
+
+After installation, open your n8n dashboard.
 
 Example:
 
-| Field                  | Value                         |
-| ---------------------- | ----------------------------- |
-| Lead ID                | `LEAD-JOHNMART-1787074382493` |
-| Name                   | John Martinez                 |
-| Company                | GrowthScale Solutions         |
-| Project                | AI Automation                 |
-| Score                  | 85                            |
-| Temperature            | Hot                           |
-| Status                 | Qualified                     |
-| Priority               | High                          |
-| Budget                 | $2,500–$5,000                 |
-| Timeline               | Immediately                   |
-| Conversion Probability | 0.85                          |
-
-This creates a lightweight lead-management layer that can later be connected to a dedicated CRM.
+```text
+http://localhost:5678
+```
 
 ---
 
-# Engineering Highlights
+# 2. Create the Google Sheet
 
-This project demonstrates more than basic workflow automation.
+Create a new Google Sheet for storing leads.
 
-### AI Orchestration
-
-Integrates AI reasoning into a deterministic automation pipeline.
-
-### Structured Data Processing
-
-Transforms unstructured AI responses into structured fields used by downstream nodes.
-
-### Conditional Routing
-
-Uses lead temperature and qualification results to determine the next action.
-
-### Dynamic Personalization
-
-Generates messages using data from the actual lead rather than static templates.
-
-### Business Rule Validation
-
-Adds deterministic logic after AI classification.
-
-### Error Prevention
-
-Uses fallback expressions to prevent missing fields from producing:
+Create the following columns:
 
 ```text
-undefined
-null
+Lead ID
+Submitted At
+Full Name
+Email
+Company
+Job Title
+Phone
+Website
+Project Type
+Project Description
+Main Challenge
+Budget
+Timeline
+Decision Maker
+Preferred Contact
+Lead Score
+AI Temperature
+Qualification Status
+Priority
+Recommended Action
+AI Reasoning
+Conversion Probability
+Follow-up Strategy
+Final Temperature
+Follow-up Type
 ```
+
+Keep the column names consistent with the fields used in the workflow.
+
+---
+
+# 3. Configure Google Sheets Credentials
+
+In n8n:
+
+```text
+Settings
+→ Credentials
+→ Add Credential
+→ Google Sheets OAuth2
+```
+
+Authenticate your Google account.
+
+Allow n8n to access Google Sheets.
+
+Return to the Google Sheets node and select the credential.
+
+---
+
+# 4. Create the Telegram Bot
+
+Open Telegram and search for:
+
+```text
+@BotFather
+```
+
+Create a new bot.
+
+Use:
+
+```text
+/newbot
+```
+
+Follow the instructions provided by BotFather.
+
+You will receive a bot token.
+
+Keep the token private.
+
+---
+
+# 5. Configure Telegram Credentials
+
+In n8n:
+
+```text
+Settings
+→ Credentials
+→ Add Credential
+→ Telegram
+```
+
+Enter the bot token.
+
+Save the credential.
+
+---
+
+# 6. Get the Telegram Chat ID
+
+Send a message to your Telegram bot or add the bot to the required group.
+
+The Telegram node must have the correct Chat ID.
+
+Use the Chat ID where you want hot-lead notifications to appear.
+
+Example:
+
+```text
+5518864435
+```
+
+Do not publish your real Chat ID or bot credentials if they are private.
+
+---
+
+# 7. Configure Gmail
+
+In n8n:
+
+```text
+Settings
+→ Credentials
+→ Add Credential
+→ Gmail OAuth2
+```
+
+Authenticate your Gmail account.
+
+Allow the required Gmail permissions.
+
+Select the Gmail credential in the **Send Follow-up Email** node.
+
+---
+
+# 8. Configure the AI Provider
+
+Create or connect your AI provider credential in n8n.
+
+The AI node should receive the lead information from the previous nodes.
+
+The qualification process should return structured information such as:
+
+```json
+{
+  "lead_score": 85,
+  "lead_temperature": "Hot",
+  "qualification_status": "Qualified",
+  "priority": "High",
+  "conversion_probability": 0.85,
+  "reasoning": "Strong business and project fit.",
+  "recommended_action": "Immediate human contact.",
+  "follow_up_strategy": "Schedule a discovery call."
+}
+```
+
+---
+
+# 9. Configure the Lead Form
+
+Open the **Lead Form Trigger** node.
+
+Create fields for:
+
+```text
+Full Name
+Email
+Company
+Job Title
+Phone
+Website
+Project Type
+Project Description
+Main Challenge
+Budget
+Timeline
+Decision Maker
+Preferred Contact
+```
+
+Make sure the field names match the mapping used in the **Normalize Lead Data** node.
+
+---
+
+# 10. Configure Normalize Lead Data
+
+The normalization step should map the form fields into predictable property names.
 
 Example:
 
 ```javascript
-${$json["Company"] || "N/A"}
+{
+  full_name: $json["Full Name"],
+  email: $json["Email"],
+  company: $json["Company"],
+  job_title: $json["Job Title"],
+  phone: $json["Phone"],
+  website: $json["Website"],
+  project_type: $json["Project Type"],
+  project_description: $json["Project Description"],
+  main_challenge: $json["Main Challenge"],
+  budget: $json["Budget"],
+  timeline: $json["Timeline"],
+  decision_maker: $json["Decision Maker"],
+  preferred_contact: $json["Preferred Contact"]
+}
 ```
 
-### Multi-System Integration
+This prevents downstream nodes from depending on inconsistent form field names.
 
-Connects multiple services into a single business process:
+---
+
+# 11. Configure Generate Lead ID
+
+The workflow generates a unique Lead ID.
+
+Example:
 
 ```text
-Form
- ↓
-n8n
- ↓
-AI
- ↓
-Gmail
- ↓
-Google Sheets
- ↓
-Telegram
+LEAD-JOHNMART-1787074382493
+```
+
+The ID should be passed to all downstream nodes.
+
+---
+
+# 12. Configure AI Lead Qualification
+
+Pass the normalized lead information to the AI node.
+
+The AI should evaluate:
+
+```text
+Business Fit
+Project Fit
+Budget
+Timeline
+Decision Authority
+Pain Point Severity
+Conversion Probability
+```
+
+The output should be structured rather than plain conversational text.
+
+---
+
+# 13. Configure Parse AI Qualification
+
+Parse the AI response into individual fields.
+
+The workflow should produce values such as:
+
+```text
+lead_score
+lead_temperature
+qualification_status
+priority
+business_fit
+project_fit
+budget_assessment
+timeline_assessment
+decision_authority
+pain_point_severity
+conversion_probability
+reasoning
+recommended_action
+follow_up_strategy
 ```
 
 ---
 
-# Technology Stack
+# 14. Configure Business Rules Validation
 
-### Automation
+This node validates the AI qualification and produces the final lead classification.
 
-**n8n**
+Example:
 
-### AI
+```text
+Final Temperature: Hot
+Qualification Status: Qualified
+Priority: High
+```
 
-**LLM-based qualification and classification**
-
-### Communication
-
-**Gmail**
-**Telegram Bot**
-
-### Data
-
-**Google Sheets**
-
-### Development
-
-**JavaScript**
-**JSON**
-**n8n Expressions**
+These final fields should be used by downstream nodes rather than relying on the original AI response.
 
 ---
 
-# Example End-to-End Scenario
+# 15. Configure Prepare Follow-up
 
-### Incoming Lead
+The follow-up should change according to:
 
 ```text
+Final Temperature
+```
+
+Example logic:
+
+```javascript
+{{
+$json.final_temperature === "Hot"
+  ? "Immediate Human Follow-up"
+  : $json.final_temperature === "Warm"
+  ? "Personalized Follow-up"
+  : "Nurture Follow-up"
+}}
+```
+
+For the email subject:
+
+```javascript
+{{
+$json.final_temperature === "Hot"
+  ? `Priority Project Inquiry — ${$json.company}`
+  : $json.final_temperature === "Warm"
+  ? `Following up on your ${$json.project_type} project`
+  : `Thanks for reaching out, ${$json.full_name}`
+}}
+```
+
+---
+
+# 16. Prevent Undefined Values
+
+Use fallback values when accessing optional fields.
+
+Example:
+
+```javascript
+${$json.full_name || "N/A"}
+```
+
+Instead of:
+
+```javascript
+${$json.full_name}
+```
+
+For fields containing spaces, use bracket notation:
+
+```javascript
+${$json["Full Name"] || "N/A"}
+```
+
+This prevents messages such as:
+
+```text
+Company: undefined
+Project: undefined
+Status: undefined
+```
+
+---
+
+# 17. Send Follow-up Email
+
+Configure the Gmail node.
+
+Use:
+
+```text
+To:
+Lead Email
+
+Subject:
+Prepared Follow-up Subject
+
+Message:
+Prepared Follow-up Message
+```
+
+The email content should come from the **Prepare Follow-up** node.
+
+---
+
+# 18. Configure Google Sheets Logging
+
+Open the **Log Lead to Google Sheets** node.
+
+Select:
+
+```text
+Document
+→ Your Lead Tracking Spreadsheet
+
+Sheet
+→ Your Lead Sheet
+```
+
+Map the workflow fields to the corresponding columns.
+
+Example:
+
+```text
+Lead ID                 → Lead ID
+Full Name               → Full Name
+Email                   → Email
+Company                 → Company
+Project Type            → Project Type
+Lead Score              → Lead Score
+Final Temperature       → Final Temperature
+Qualification Status    → Qualification Status
+Priority                → Priority
+Budget                  → Budget
+Timeline                → Timeline
+```
+
+---
+
+# 19. Configure Is Hot Lead
+
+Create a condition that checks:
+
+```text
+Final Temperature
+```
+
+against:
+
+```text
+Hot
+```
+
+Condition:
+
+```text
+Final Temperature = Hot
+```
+
+Only hot leads should continue to the team notification branch.
+
+---
+
+# 20. Configure Telegram Notification
+
+The Telegram message should use the final fields produced by the workflow.
+
+Example:
+
+```javascript
+{{
+`🔥 HOT LEAD
+
+Lead ID: ${$json["Lead ID"] || "N/A"}
+
+Name: ${$json["Full Name"] || "N/A"}
+
+Company: ${$json["Company"] || "N/A"}
+
+Email: ${$json["Email"] || "N/A"}
+
+Project: ${$json["Project Type"] || "N/A"}
+
+Score: ${$json["Lead Score"] || "N/A"}/100
+
+Priority: ${$json["Priority"] || "N/A"}
+
+Status: ${$json["Qualification Status\n"] || "N/A"}
+
+Budget: ${$json["Budget"] || "N/A"}
+
+Timeline: ${$json["Timeline"] || "N/A"}
+
+Decision Maker: ${$json["Decision Maker"] || "N/A"}
+
+AI Reasoning:
+${$json["AI Reasoning"] || "N/A"}
+
+Recommended Action:
+${$json["Recommended Action"] || "N/A"}
+
+This message was sent automatically with n8n`
+}}
+```
+
+> If your field is normalized earlier in the workflow, use the normalized property instead, for example `$json.qualification_status`. Avoid relying on field names containing accidental newline characters.
+
+---
+
+# 21. Test the Workflow
+
+Use a test lead such as:
+
+```text
+Full Name:
 John Martinez
-Chief Operations Officer
+
+Email:
+john.martinez@example.com
+
+Company:
 GrowthScale Solutions
 
-Project:
+Job Title:
+Chief Operations Officer
+
+Project Type:
 AI Automation
+
+Project Description:
+We want to automate our lead intake, qualification,
+CRM updates, and customer follow-up process.
+
+Main Challenge:
+Our sales team spends too much time manually
+reviewing leads and sending follow-up emails.
 
 Budget:
 $2,500–$5,000
@@ -533,64 +900,141 @@ Timeline:
 Immediately
 
 Decision Maker:
-Yes
-```
+Yes, I make the final decision
 
-### AI Evaluation
-
-```text
-Business Fit:          Excellent
-Project Fit:           High
-Pain Severity:         High
-Decision Authority:    High
-Conversion Probability: 85%
-```
-
-### Final Qualification
-
-```text
-Score:       85/100
-Temperature: Hot
-Status:      Qualified
-Priority:    High
-```
-
-### Automated Actions
-
-```text
-                  ┌───────────────┐
-                  │ Qualified Lead│
-                  └───────┬───────┘
-                          │
-             ┌────────────┼────────────┐
-             ↓            ↓            ↓
-          Email       Google Sheets  Telegram
-        Follow-up        Logging      Alert
-             │            │            │
-             └────────────┼────────────┘
-                          ↓
-                  Human Sales Contact
+Preferred Contact:
+Email
 ```
 
 ---
 
-# Business Value
+# 22. Verify the Workflow
 
-This automation is designed to help organizations:
+After submitting the test form, verify each stage.
 
-* Reduce manual lead-review workload
-* Improve response speed
-* Prioritize high-value opportunities
-* Standardize lead qualification
-* Reduce missed opportunities
-* Automate repetitive communication
-* Give sales teams real-time visibility
-* Create a centralized lead history
-* Scale inbound lead processing
+### Lead Form
+
+```text
+✓ Lead received
+```
+
+### Normalize Lead Data
+
+```text
+✓ Fields mapped correctly
+```
+
+### Generate Lead ID
+
+```text
+✓ Unique Lead ID generated
+```
+
+### AI Qualification
+
+```text
+✓ Lead evaluated
+✓ Score generated
+✓ Temperature generated
+```
+
+### Business Rules
+
+```text
+✓ Qualification validated
+✓ Final temperature generated
+```
+
+### Follow-up
+
+```text
+✓ Correct email type selected
+✓ Correct project type displayed
+✓ No undefined values
+```
+
+### Gmail
+
+```text
+✓ Follow-up email sent
+```
+
+### Google Sheets
+
+```text
+✓ Lead recorded
+```
+
+### Hot Lead Detection
+
+```text
+✓ Hot lead detected
+```
+
+### Telegram
+
+```text
+✓ Hot lead notification received
+```
 
 ---
 
-# Project Structure
+# Example Result
+
+For the example lead:
+
+```text
+Lead Score: 85/100
+Final Temperature: Hot
+Qualification Status: Qualified
+Priority: High
+Conversion Probability: 0.85
+```
+
+The workflow then:
+
+```text
+1. Generates the lead ID
+2. Qualifies the lead
+3. Validates the qualification
+4. Generates the appropriate follow-up
+5. Sends the email
+6. Logs the lead
+7. Detects the Hot classification
+8. Sends a Telegram notification
+```
+
+---
+
+# Security
+
+Never commit credentials to GitHub.
+
+Do not include:
+
+```text
+API Keys
+OAuth Tokens
+Telegram Bot Tokens
+Passwords
+Private Webhook URLs
+Credential JSON Files
+.env Files
+```
+
+Recommended `.gitignore`:
+
+```gitignore
+.env
+.env.*
+credentials.json
+*.key
+*.pem
+```
+
+---
+
+# Repository Structure
 
 ```text
 AI-Lead-Qualification-Follow-up-Automation/
@@ -603,11 +1047,8 @@ AI-Lead-Qualification-Follow-up-Automation/
 │   ├── lead-form.png
 │   ├── ai-qualification.png
 │   ├── follow-up-email.png
-│   ├── hot-lead-alert.png
+│   ├── hot-lead-telegram.png
 │   └── google-sheets.png
-│
-├── docs/
-│   └── architecture.md
 │
 ├── .gitignore
 └── README.md
@@ -615,195 +1056,19 @@ AI-Lead-Qualification-Follow-up-Automation/
 
 ---
 
-# Setup
-
-## Requirements
-
-* n8n
-* AI provider/API
-* Gmail account
-* Google Sheets
-* Telegram Bot
-
-## Import
-
-Import the workflow JSON into your n8n instance:
-
-```text
-n8n
-→ Workflows
-→ Import from File
-```
-
-## Configure Credentials
-
-Connect the required credentials for:
-
-```text
-AI Provider
-Gmail
-Google Sheets
-Telegram
-```
-
-## Test
-
-Submit a test lead and verify:
-
-```text
-Lead Intake
-   ↓
-AI Qualification
-   ↓
-Business Validation
-   ↓
-Follow-up
-   ↓
-Google Sheets
-   ↓
-Hot Lead Detection
-   ↓
-Telegram Notification
-```
-
----
-
-# Security
-
-Never commit credentials or secrets.
-
-```gitignore
-.env
-.env.*
-credentials.json
-*.key
-*.pem
-```
-
-Keep all API keys, OAuth credentials, bot tokens, and private webhook URLs outside the repository.
-
----
-
-# Future Improvements
-
-### CRM Integration
-
-Connect qualified leads directly to:
-
-```text
-HubSpot
-Salesforce
-Pipedrive
-```
-
-### Automated Scheduling
-
-Allow hot leads to automatically book discovery calls.
-
-### Lead Analytics
-
-Build a dashboard for:
-
-* Conversion rate
-* Lead temperature distribution
-* Average lead score
-* Response time
-* Qualified vs unqualified leads
-
-### AI Sales Assistant
-
-Extend the system to:
-
-* Generate discovery questions
-* Summarize conversations
-* Recommend next actions
-* Draft proposals
-* Generate CRM notes
-
-### Human-in-the-Loop
-
-Add approval gates before:
-
-* High-value proposals
-* Pricing communication
-* Contract generation
-* Major outbound campaigns
-
----
-
-# What I Built
-
-This project demonstrates my ability to design and implement **AI-powered business automation systems**, rather than isolated AI prompts or simple API integrations.
-
-The architecture combines:
-
-```text
-AI Reasoning
-      +
-Business Logic
-      +
-Workflow Orchestration
-      +
-API Integrations
-      +
-Human Escalation
-      =
-Production-Oriented Automation
-```
-
-The key design principle is simple:
-
-> **Automate repetitive decisions, preserve human control over high-value decisions.**
-
----
-
 # Author
 
-## Belio Sinangote
+**Belio Sinangote**
 
-**AI Automation Specialist | n8n Workflow Developer**
+AI Automation Specialist
 
-Focused on building AI-powered automation systems that connect **LLMs, business logic, APIs, and operational workflows**.
+Built with:
 
-### Core Technologies
-
-`n8n` `AI Automation` `LLM Integration` `JavaScript` `JSON` `APIs` `Google Workspace` `Telegram` `Workflow Engineering`
+`n8n` `AI` `JavaScript` `Gmail` `Telegram` `Google Sheets`
 
 ---
 
-## ⭐ Project Highlights
-
-```text
-AI Qualification
-      │
-      ├── Lead Scoring
-      ├── Temperature Classification
-      ├── Business Rule Validation
-      ├── Personalized Communication
-      ├── Hot Lead Detection
-      ├── Real-Time Notification
-      └── Structured Data Logging
 ```
 
-**End-to-end automation. From the first form submission to the moment a salesperson is notified.**
-
-```
-
-### Why this version is stronger
-
-The biggest improvement is that it **doesn't read like “I connected some n8n nodes.”** It presents the project as an actual **business automation system**.
-
-For a recruiter, the strongest parts are:
-
-- **Business problem → technical solution**
-- **Architecture diagram**
-- **AI + deterministic business rules**
-- **Hot/Warm/Cold routing**
-- **Human-in-the-loop design**
-- **Real example with `85/100`, `Hot`, `Qualified`, `High`**
-- **Engineering decisions**
-- **Error prevention**
-- **Future production improvements**
-
-I would also put **3–5 screenshots/GIFs near the top** of the README—especially the full n8n workflow, AI qualification output, personalized email, and Telegram hot-lead alert. That will make the repository much more visually convincing to recruiters.
+This version keeps the README centered on **what actually exists in your workflow**: the 10 nodes, AI qualification, business rules, follow-up, Gmail, Google Sheets, and Telegram. It also gives someone enough information to reproduce the workflow rather than just describing it.
 ```
