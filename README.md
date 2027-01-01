@@ -1056,19 +1056,23 @@ AI-Lead-Qualification-Follow-up-Automation/
 
 ---
 
-# Author
+# 📁 Repository Structure
 
-**Belio Sinangote**
+```text
+AI-Lead-Qualification-Follow-up-Automation/
+├── README.md
+├── AI Lead Qualification + Follow-up Automation.json
+└── LICENSE
+```
 
-AI Automation Specialist
-
-Built with:
-
-`n8n` `AI` `JavaScript` `Gmail` `Telegram` `Google Sheets`
+This inventory reflects the files and folders currently present at the repository root. Import the named workflow export into your own n8n instance and configure credentials locally.
 
 ---
 
-```
+# 👨‍💻 Author
 
-This version keeps the README centered on **what actually exists in your workflow**: the 10 nodes, AI qualification, business rules, follow-up, Gmail, Google Sheets, and Telegram. It also gives someone enough information to reproduce the workflow rather than just describing it.
-```
+**Belio Sinangote**  
+AI Automation Specialist · n8n Workflow Developer
+
+[GitHub Profile](https://github.com/belioautomation) · [LinkedIn](https://www.linkedin.com/in/belio-sinangote-180375402/)
+
